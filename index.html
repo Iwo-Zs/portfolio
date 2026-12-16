@@ -1,92 +1,234 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iwo Follet Van Dijk - Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iwo Follet Van Dijk | Alternance BTS SIO SISR</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#0b1426;--bloc:#121f38;--trait:#243553;--texte:#dbe4f3;--doux:#8fa1bf;--cyan:#4cc9f0;--ambre:#ffb454}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.65}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Arial,sans-serif;color:#fff;line-height:1.2}
+a{color:var(--cyan);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+.page{max-width:1040px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;background:#0b1426f2;border-bottom:1px solid var(--trait);z-index:5}
+nav .page{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:14px;padding-bottom:14px}
+.liens{display:flex;gap:20px;flex-wrap:wrap}
+.liens a{color:var(--doux);font-size:.95rem}
+.liens a:hover,.liens a.courant{color:var(--cyan)}
+header{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:12px}
+.role{color:var(--cyan);font-weight:600;margin-bottom:12px;min-height:54px}
+.dispo{display:inline-block;border:1px solid var(--ambre);color:var(--ambre);border-radius:30px;padding:4px 14px;font-size:.85rem;margin-bottom:20px}
+.boutons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{padding:11px 22px;border-radius:8px;border:1px solid var(--cyan);font-weight:600}
+.btn.plein{background:var(--cyan);color:var(--fond)}
+button.btn{background:none;color:var(--cyan);font:inherit;font-weight:600;cursor:pointer}
+.mail{margin-top:18px;font-size:1.1rem;overflow-wrap:anywhere}
+.labo{background:var(--bloc);border:1px solid var(--trait);border-radius:16px;padding:18px}
+.labo svg{width:100%;height:auto}
+.noeud{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.noeud rect{fill:var(--fond);stroke:var(--trait);stroke-width:2}
+.noeud:hover rect,.noeud.actif rect{stroke:var(--cyan)}
+.noeud:focus-visible rect{stroke:var(--cyan);stroke-width:4}
+.noeud text{fill:#fff;font-size:14px;text-anchor:middle}
+.lien{stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 6;fill:none}
+#info{min-height:80px;color:var(--doux);font-size:.95rem}
+section{padding-top:60px;padding-bottom:20px}
+h2{font-size:1.9rem;margin-bottom:26px}
+.filtres{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filtres button{background:none;border:1px solid var(--trait);color:var(--texte);border-radius:30px;padding:7px 16px;cursor:pointer;font:inherit;font-size:.9rem}
+.filtres button.actif{background:var(--cyan);border-color:var(--cyan);color:var(--fond)}
+.projet{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--trait);padding:28px 0}
+.projet[hidden]{display:none}
+.projet h3{font-size:1.3rem}
+.projet small{color:var(--ambre)}
+.projet p{margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--bloc);border:1px solid var(--trait);border-radius:6px;padding:3px 10px;font-size:.82rem}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.bloc{background:var(--bloc);border-radius:12px;padding:22px}
+.bloc h3{margin-bottom:12px;font-size:1.1rem}
+.parcours{border-left:2px solid var(--trait);padding-left:24px;list-style:none}
+.parcours li{margin-bottom:24px;position:relative}
+.parcours li::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--cyan)}
+.parcours b{display:block;color:#fff}
+.parcours span{color:var(--doux)}
+.contact{background:var(--bloc);border-radius:16px;padding:40px 24px;text-align:center;margin-top:60px}
+footer{text-align:center;color:var(--doux);font-size:.85rem;padding:30px}
+@media(max-width:760px){header,.projet{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-    <header>
-        <h1> Iwo Follet Van Dijk</h1>
-        <p>Étudiant BTS SIO, orientation SISR</p>
-        <nav>
-            <ul>
-                <li><a href="#presentation">Présentation</a></li>
-                <li><a href="#formation">Formation</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <section id="presentation">
-            <h2> Présentation</h2>
-            <p>Actuellement en BTS SIO, je m'oriente vers l'option SISR, je recherche une entreprise pour effectuer mon
-                alternance dès que
-                possible. Après une expérience dans le commerce et la restauration, j’ai développé rigueur, sens du
-                service et esprit d’équipe. En reconversion vers l’informatique, je souhaite aujourd’hui approfondir mes
-                compétences en systèmes et réseaux au sein d’une entreprise formatrice.</p>
+<nav><div class="page">
+  <span class="logo">Iwo F.V.D.</span>
+  <div class="liens">
+    <a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
 
-        </section>
-        <section id="formation">
-            <h2>Formation</h2>
-            <h3>BTS SIO - Services Informatiques aux Organisations</h3>
-            <p>2026 – 2028 (en cours) — IRIS School, Mediaschool, 1ère année</p>
-            <h3>Licence 1 - Langues Étrangères Appliquées</h3>
-            <p>2022 – 2023 — Université Côte d'Azur, Nice</p>
-            <h3>Baccalauréat Professionnel - Commercialisation et Services en Restauration</h3>
-            <p>2020 – 2022 — Lycée Hôtelier Paul Augier, Nice — Mention Assez Bien</p>
-            <h3>Brevet des Collèges</h3>
-            <p>2018 – 2020 — Collège Jules Valéri, Nice</p>
+<header class="page">
+  <div>
+    <span class="dispo">Recherche une alternance</span>
+    <h1>Iwo Follet Van Dijk</h1>
+    <p class="role" id="role">Étudiant en BTS SIO, orientation SISR, à Nice</p>
+    <p>Je construis et je teste mon propre réseau virtuel pour comprendre comment une infrastructure fonctionne et se protège.</p>
+    <div class="boutons">
+      <a class="btn plein" href="#projets">Voir mes projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+  </div>
+  <div class="labo">
+    <svg viewBox="0 0 400 270" aria-label="Schéma de mon labo réseau">
+      <path class="lien" d="M200 55V105M200 155L90 205M200 155L310 205"/>
+      <g class="noeud" tabindex="0" data-info="Internet : OPNsense y accède par son interface WAN, en NAT."><rect x="140" y="10" width="120" height="45" rx="8"/><text x="200" y="38">Internet</text></g>
+      <g class="noeud actif" tabindex="0" data-info="OPNsense : routeur et pare-feu du labo. Il distribue les adresses en DHCP sur 192.168.1.0/24."><rect x="130" y="105" width="140" height="50" rx="8"/><text x="200" y="135">OPNsense</text></g>
+      <g class="noeud" tabindex="0" data-info="Debian : serveur web nginx, protégé par le pare-feu ufw."><rect x="25" y="205" width="130" height="50" rx="8"/><text x="90" y="235">Debian</text></g>
+      <g class="noeud" tabindex="0" data-info="Kali : poste de test pour scanner le réseau avec nmap et vérifier les règles."><rect x="245" y="205" width="130" height="50" rx="8"/><text x="310" y="235">Kali</text></g>
+    </svg>
+    <p id="info" aria-live="polite">OPNsense : routeur et pare-feu du labo. Il distribue les adresses en DHCP sur 192.168.1.0/24.</p>
+  </div>
+</header>
 
-        </section>
-        <section id="competences">
-            <h2>Compétences Techniques</h2>
-            <ul>
-                <li>HTML / CSS Acquis</li>
-                <li>Installation et configuration d'une machine virtuelle Linux (Debian) sous VirtualBox</li>
-                <li>Environnement Windows : installation et maintenance</li>
-                <li>Notions réseaux et systèmes (BTS SIO)</li>
-                <li>Diagnostic de pannes matérielles</li>
-            </ul>
-            <h2>Compétences Transversales</h2>
-            <ul>
-                <li>Rigueur, respect des procédures</li>
-                <li>Sens du service et relation client</li>
-                <li>Autonomie, gestion des priorités</li>
-                <li>Travail en équipe</li>
-                <li>Ponctualité et fiabilité</li>
-            </ul>
+<main class="page">
+  <section id="profil">
+    <h2>Profil</h2>
+    <p>En première année de BTS SIO à IRIS School (Mediaschool), je m'oriente vers l'option SISR. L'infrastructure, les réseaux et la cybersécurité m'intéressent, et je progresse aussi en autoformation. Je cherche une entreprise qui me fasse monter en compétences sur le terrain.</p>
+  </section>
 
-        </section>
-        <section id="projets">
-            <h2>Projets Professionnels</h2>
-            <h3>Portfolio personnel – Développement web</h3>
-            <p>
-                Conception et développement de ce site : structure en HTML sémantique, mise en page
-                responsive avec Flexbox, adaptation mobile, versionné avec Git et hébergé sur GitHub Pages.
-            </p>
-            <p><a href="https://github.com/Iwo-Zs/portfolio" target="_blank" rel="noopener">Voir le code source sur
-                    GitHub</a></p> <!-- rel="noopener" : Elle coupe ce lien entre les deux pages : la page ouverte n'a plus aucun moyen d'agir sur ta page d'origine. Tout le reste fonctionne normalement, le lien s'ouvre bien dans un nouvel onglet.-->
+  <section id="projets">
+    <h2>Projets</h2>
+    <div class="filtres">
+      <button class="actif" data-filtre="tous">Tous</button>
+      <button data-filtre="reseau">Réseau</button>
+      <button data-filtre="securite">Sécurité</button>
+      <button data-filtre="web">Web</button>
+    </div>
 
-        </section>
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Nice (06100)</p>
-        </section>
+    <article class="projet" data-type="reseau">
+      <div><h3>Labo réseau virtualisé</h3><small>Projet personnel</small></div>
+      <div>
+        <p><b>Objectif :</b> reproduire un petit réseau d'entreprise sur mon PC.</p>
+        <p><b>Réalisé :</b> installation d'OPNsense (WAN et LAN), réseau interne, adressage DHCP, tests de connectivité entre les machines.</p>
+        <div class="tags"><span>VirtualBox</span><span>OPNsense</span><span>Debian</span><span>Kali</span></div>
+      </div>
+    </article>
 
+    <article class="projet" data-type="securite reseau web">
+      <div><h3>Serveur web et filtrage</h3><small>Projet personnel</small></div>
+      <div>
+        <p><b>Objectif :</b> héberger un site et contrôler qui peut y accéder.</p>
+        <p><b>Réalisé :</b> installation de nginx, règles ufw, scans nmap avec et sans pare-feu, observation du trafic avec tcpdump.</p>
+        <div class="tags"><span>nginx</span><span>ufw</span><span>nmap</span><span>tcpdump</span></div>
+      </div>
+    </article>
 
-    </main>
+    <article class="projet" data-type="web">
+      <div><h3>Portfolio web</h3><small>Projet personnel</small></div>
+      <div>
+        <p><b>Réalisé :</b> site responsive et interactif, versionné sur GitHub et publié avec GitHub Pages.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span></div>
+        <p><a href="https://github.com/Iwo-Zs/portfolio">Voir le code</a></p>
+      </div>
+    </article>
+  </section>
 
-    <footer>
-        <p>© 2026 Iwo Follet Van Dijk</p>
-    </footer>
+  <section id="competences">
+    <h2>Compétences</h2>
+    <div class="trois">
+      <div class="bloc"><h3>Réseaux et sécurité</h3><div class="tags"><span>Adressage IP</span><span>DHCP</span><span>Pare-feu</span><span>nmap</span><span>Cryptographie (notions)</span></div></div>
+      <div class="bloc"><h3>Systèmes</h3><div class="tags"><span>Linux Debian</span><span>VirtualBox</span><span>SSH</span><span>nginx</span><span>Docker (bases)</span></div></div>
+      <div class="bloc"><h3>Développement</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript (bases)</span><span>Git / GitHub</span></div></div>
+    </div>
+  </section>
 
+  <section id="parcours">
+    <h2>Parcours</h2>
+    <ul class="parcours">
+      <li><b>BTS SIO, IRIS School</b><span>En cours, 1ère année</span></li>
+      <li><b>LEA, Université Côte d'Azur</b><span>2022 à 2023</span></li>
+      <li><b>Bac pro commercialisation et services en restauration</b><span>Lycée Paul Augier, Nice, mention AB, 2020 à 2022</span></li>
+    </ul>
+    <p>Anglais : niveau B2.</p>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Vous cherchez un alternant ?</h2>
+    <p>Échangeons sur vos besoins en systèmes et réseaux.</p>
+    <p class="mail"><a href="mailto:fvd.iwo@gmail.com">fvd.iwo@gmail.com</a></p>
+    <div class="boutons" style="justify-content:center">
+      <button class="btn" id="copier" type="button">Copier l'e-mail</button>
+      <a class="btn plein" href="https://linkedin.com/in/ifvd">LinkedIn</a>
+      <a class="btn" href="https://github.com/Iwo-Zs">GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="annee">2026</span> Iwo Follet Van Dijk</footer>
+
+<script>
+// 1. Schéma cliquable
+const noeuds = document.querySelectorAll(".noeud");
+noeuds.forEach(n => {
+  const afficher = () => {
+    noeuds.forEach(x => x.classList.remove("actif"));
+    n.classList.add("actif");
+    document.getElementById("info").textContent = n.dataset.info;
+  };
+  n.addEventListener("click", afficher);
+  n.addEventListener("focus", afficher);
+});
+
+// 2. Filtres des projets
+const boutons = document.querySelectorAll(".filtres button");
+boutons.forEach(b => b.addEventListener("click", () => {
+  boutons.forEach(x => x.classList.remove("actif"));
+  b.classList.add("actif");
+  document.querySelectorAll(".projet").forEach(p => {
+    const types = p.dataset.type.split(" ");
+    p.hidden = b.dataset.filtre !== "tous" && !types.includes(b.dataset.filtre);
+  });
+}));
+
+// 3. Effet de frappe
+const role = document.getElementById("role");
+const phrase = role.textContent;
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  role.textContent = "";
+  let i = 0;
+  const frappe = setInterval(() => {
+    role.textContent += phrase[i];
+    i++;
+    if (i === phrase.length) clearInterval(frappe);
+  }, 45);
+}
+
+// 4. Menu qui suit la lecture
+const liens = document.querySelectorAll(".liens a");
+const observateur = new IntersectionObserver(entrees => {
+  entrees.forEach(e => {
+    if (e.isIntersecting) {
+      liens.forEach(l => l.classList.toggle("courant", l.hash === "#" + e.target.id));
+    }
+  });
+}, { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("section, #contact").forEach(s => observateur.observe(s));
+
+// 5. Année automatique
+document.getElementById("annee").textContent = new Date().getFullYear();
+
+// 6. Copier l'e-mail
+const copier = document.getElementById("copier");
+copier.addEventListener("click", () => {
+  navigator.clipboard.writeText("fvd.iwo@gmail.com")
+    .then(() => copier.textContent = "E-mail copié")
+    .catch(() => copier.textContent = "Copie impossible");
+});
+</script>
 </body>
-
 </html>
